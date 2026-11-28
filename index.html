@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Firn — Statically-Typed Interpreted Programming Language</title>
+
+    <meta name="description"
+        content="Official website and documentation for Firn, a statically-typed, interpreted programming language developed from scratch in Java by Bramucode.">
+    <meta name="keywords" content="Firn, programming language, compiler, interpreter, Java, Bramucode, static typing">
+    <meta name="author" content="Bramucode">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header>
+        <a href="index.html" class="logo">
+            Firn <span class="logo-badge">v1.0</span>
+        </a>
+        <nav>
+            <ul>
+                <li><a href="index.html" class="active">Home</a></li>
+                <li><a href="docs.html">Documentation</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="https://github.com/bramucode/Firn" target="_blank" rel="noopener">GitHub</a></li>
+                <li><a href="https://github.com/bramucode/Firn/releases/download/v1.0.0/Firn-SDK-v1.0.zip"
+                        class="btn-nav">Download SDK</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero">
+            <span class="hero-tag">Open Source &bull; Built from Scratch</span>
+            <h1>Clean Syntax. Predictable Types.</h1>
+            <p>Firn is a statically-typed, interpreted programming language engineered for readability, strict type
+                safety, and effortless developer ergonomics.</p>
+
+            <div class="hero-buttons">
+                <a href="https://github.com/bramucode/Firn/releases/download/v1.0.0/Firn-SDK-v1.0.zip"
+                    class="btn-primary">Download Firn SDK v1.0 (ZIP)</a>
+                <a href="docs.html" class="btn-secondary">Read the Docs</a>
+            </div>
+
+            <div class="code-window">
+                <div class="code-header">
+                    <div class="window-dots">
+                        <span class="dot"></span>
+                        <span class="dot"></span>
+                        <span class="dot"></span>
+                    </div>
+                    <span>programma.firn</span>
+                </div>
+                <pre><code><span class="cmt">/* 
+   Number Guessing Game Example
+*/</span>
+<span class="kw">const</span> <span class="type">int</span> MIN = <span class="num">1</span>;
+<span class="kw">const</span> <span class="type">int</span> MAX = <span class="num">10</span>;
+<span class="type">int</span> secret = Rnd.<span class="fn">Int</span>(MIN, MAX);
+<span class="type">int</span> attempts = <span class="num">0</span>;
+
+Cn.Out.<span class="fn">Nl</span>(<span class="str">"Guess the number between "</span> + MIN + <span class="str">" and "</span> + MAX + <span class="str">"!\n"</span>);
+
+<span class="kw">while</span> (<span class="kw">true</span>) {
+    Cn.<span class="fn">Out</span>(<span class="str">"Enter your guess: "</span>);
+    <span class="type">int</span> guess = Cn.<span class="fn">In</span>();
+    attempts++;
+
+    <span class="kw">if</span> (guess == secret) {
+        Cn.Out.<span class="fn">Nl</span>(<span class="str">"Correct! You won in "</span> + attempts + <span class="str">" attempts."</span>);
+        <span class="kw">break</span>;
+    } <span class="kw">else if</span> (guess &lt; secret) {
+        Cn.Out.<span class="fn">Nl</span>(<span class="str">"Too low!"</span>);
+    } <span class="kw">else</span> {
+        Cn.Out.<span class="fn">Nl</span>(<span class="str">"Too high!"</span>);
+    }
+}</code></pre>
+            </div>
+        </section>
+
+        <section class="features-section">
+            <div class="feature-card">
+                <h3>Static Type Checking</h3>
+                <p>Catch type mismatches before runtime with explicit declarations for primitives, constants, and
+                    dynamic collections.</p>
+            </div>
+            <div class="feature-card">
+                <h3>Zero-Boilerplate I/O</h3>
+                <p>Built-in console utilities (<code>Cn</code>) and native math/array methods let you write expressive
+                    scripts immediately.</p>
+            </div>
+            <div class="feature-card">
+                <h3>Lightweight SDK</h3>
+                <p>Includes the standalone interpreter and editor syntax extension packaged in a single portable
+                    archive.</p>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Bramucode. All rights reserved.</p>
+        <div>
+            <a href="https://github.com/bramucode/Firn" target="_blank" rel="noopener">GitHub Repository</a>
+        </div>
+    </footer>
+
+</body>
+
+</html>

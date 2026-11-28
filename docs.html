@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Documentation — Firn v1.0</title>
+
+    <meta name="description"
+        content="Official documentation and quick start guide for Firn, a statically-typed, interpreted programming language by Bramucode.">
+    <meta name="keywords" content="Firn documentation, programming language guide, syntax, Java interpreter, Bramucode">
+    <meta name="author" content="Bramucode">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header>
+        <a href="index.html" class="logo">
+            Firn <span class="logo-badge">v1.0</span>
+        </a>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="docs.html" class="active">Documentation</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="https://github.com/bramucode/Firn" target="_blank" rel="noopener">GitHub</a></li>
+                <li><a href="https://github.com/bramucode/Firn/releases/download/v1.0.0/Firn-SDK-v1.0.zip"
+                        class="btn-nav">Download SDK</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container">
+        <div class="page-header">
+            <h1>Language Documentation</h1>
+            <p>Official reference guide for Firn v1.0. All source files use the <code>.firn</code> extension.</p>
+        </div>
+
+        <section class="doc-section">
+            <h2>1. Quick Start &amp; Installation</h2>
+            <p>Download the <a href="https://github.com/bramucode/Firn/releases/download/v1.0.0/Firn-SDK-v1.0.zip"
+                    style="color: var(--accent); text-decoration: none;">Firn-SDK-v1.0.zip</a> archive, extract the
+                <code>firn</code> directory to a permanent location, and add its path to your Windows <code>PATH</code>
+                environment variable.
+            </p>
+            <p>Create a new file named <code>hello.firn</code> and add the following code:</p>
+            <div class="code-window" style="margin: 1.25rem 0;">
+                <div class="code-header"><span>hello.firn</span></div>
+                <pre><code>Cn.Out.<span class="fn">Nl</span>(<span class="str">"Hello, world!"</span>);</code></pre>
+            </div>
+            <p>Execute your script from the command line:</p>
+            <div class="code-window" style="margin: 1.25rem 0;">
+                <div class="code-header"><span>Terminal</span></div>
+                <pre><code>firn hello.firn</code></pre>
+            </div>
+            <div class="callout">
+                <strong>Tip:</strong> Running <code>firn</code> without file arguments will automatically look for and
+                execute <code>programma.firn</code> in the current working directory.
+            </div>
+        </section>
+
+        <section class="doc-section">
+            <h2>2. Variables, Data Types &amp; Constants</h2>
+            <p>Every statement in Firn must be terminated with a semicolon (<code>;</code>). Variables are statically
+                typed upon declaration:</p>
+            <ul class="doc-list">
+                <li><code>int</code> — 32-bit signed integers (e.g., <code>int score = 100;</code>)</li>
+                <li><code>float</code> — Floating-point decimal numbers (e.g., <code>float ratio = 0.75;</code>)</li>
+                <li><code>str</code> / <code>string</code> — UTF-8 text enclosed in double quotes</li>
+                <li><code>char</code> — Single character literal of length 1</li>
+                <li><code>bool</code> — Logical boolean values (<code>true</code> or <code>false</code>)</li>
+                <li><code>array</code> — Dynamic, resizable lists (e.g., <code>array list = [];</code>)</li>
+            </ul>
+            <p>Use the <code>const</code> modifier to declare immutable constants:</p>
+            <div class="code-window" style="margin: 1.25rem 0;">
+                <div class="code-header"><span>constants.firn</span></div>
+                <pre><code><span class="kw">const</span> <span class="type">float</span> PI = <span class="num">3.14</span>;
+<span class="kw">const</span> <span class="type">int</span> MAX_LIVES = <span class="num">3</span>;</code></pre>
+            </div>
+        </section>
+
+        <section class="doc-section">
+            <h2>3. Console Input &amp; Output</h2>
+            <p>Standard I/O operations are handled through the built-in <code>Cn</code> namespace:</p>
+            <div class="code-window" style="margin: 1.25rem 0;">
+                <div class="code-header"><span>io.firn</span></div>
+                <pre><code>Cn.<span class="fn">Out</span>(<span class="str">"Enter your name: "</span>);
+<span class="type">str</span> user = Cn.<span class="fn">In</span>();
+Cn.Out.<span class="fn">Nl</span>(<span class="str">"Welcome, "</span> + user + <span class="str">"!"</span>);</code></pre>
+            </div>
+        </section>
+
+        <section class="doc-section">
+            <h2>4. Built-in Math &amp; Array Methods</h2>
+            <p>Numeric types expose in-place mathematical methods such as <code>.sqr()</code> (square root) and
+                <code>.power(exp)</code>. Dynamic arrays provide <code>.add(val)</code>, <code>.destroy(val)</code>, and
+                <code>.len()</code>.
+            </p>
+            <div class="code-window" style="margin: 1.25rem 0;">
+                <div class="code-header"><span>arrays.firn</span></div>
+                <pre><code><span class="type">array</span> numbers = [];
+numbers.<span class="fn">add</span>(<span class="num">10</span>);
+numbers[<span class="num">0</span>] = <span class="num">99</span>;
+<span class="type">int</span> total = numbers.<span class="fn">len</span>();</code></pre>
+            </div>
+        </section>
+
+        <section class="doc-section">
+            <h2>5. Functions &amp; Recursion</h2>
+            <p>Functions require explicit return types and typed parameters, supporting full call-stack recursion:</p>
+            <div class="code-window" style="margin: 1.25rem 0;">
+                <div class="code-header"><span>recursion.firn</span></div>
+                <pre><code><span class="type">int</span> <span class="fn">factorial</span>(<span class="type">int</span> n) {
+    <span class="kw">if</span> (n &lt;= <span class="num">1</span>) {
+        <span class="kw">return</span> <span class="num">1</span>;
+    }
+    <span class="kw">return</span> n * <span class="fn">factorial</span>(n - <span class="num">1</span>);
+}
+
+Cn.Out.<span class="fn">Nl</span>(<span class="str">"5! = "</span> + <span class="fn">factorial</span>(<span class="num">5</span>));</code></pre>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Bramucode. All rights reserved.</p>
+        <div>
+            <a href="https://github.com/bramucode/Firn" target="_blank" rel="noopener">GitHub Repository</a>
+        </div>
+    </footer>
+
+</body>
+
+</html>
