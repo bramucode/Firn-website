@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://bramucode.github.io/firn-website/sitemap.xml
